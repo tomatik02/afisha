@@ -1,0 +1,9 @@
+namespace Afisha.Api.Models;
+
+public class Venue { public int Id { get; set; } public string Name { get; set; } = ""; public string Address { get; set; } = ""; public List<Hall> Halls { get; set; } = []; }
+public class Hall { public int Id { get; set; } public string Name { get; set; } = ""; public int VenueId { get; set; } public Venue? Venue { get; set; } public int Rows { get; set; } public int SeatsPerRow { get; set; } public List<Session> Sessions { get; set; } = []; }
+public class Seat { public int Id { get; set; } public int HallId { get; set; } public Hall? Hall { get; set; } public int Row { get; set; } public int Number { get; set; } }
+public class Event { public int Id { get; set; } public string Title { get; set; } = ""; public string Genre { get; set; } = ""; public string AgeRating { get; set; } = "0+"; public string Description { get; set; } = ""; public int DurationMinutes { get; set; } public string PosterUrl { get; set; } = ""; public List<Session> Sessions { get; set; } = []; }
+public class Session { public int Id { get; set; } public int EventId { get; set; } public Event? Event { get; set; } public int HallId { get; set; } public Hall? Hall { get; set; } public DateTime StartsAt { get; set; } public decimal Price { get; set; } }
+public class Booking { public int Id { get; set; } public string Code { get; set; } = ""; public string CustomerName { get; set; } = ""; public string Email { get; set; } = ""; public string Phone { get; set; } = ""; public DateTime CreatedAt { get; set; } = DateTime.UtcNow; public bool IsCancelled { get; set; } public List<BookingSeat> BookingSeats { get; set; } = []; }
+public class BookingSeat { public int Id { get; set; } public int BookingId { get; set; } public Booking? Booking { get; set; } public int SessionId { get; set; } public int SeatId { get; set; } }
